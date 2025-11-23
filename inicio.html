@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoEduc - Início</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="inicio.css">
+</head>
+<body>
+  <div class="mobile-header">
+    <button class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="mobile-logo">
+      <div class="mobile-logo-icon">IE</div>
+      <span>InfoEduc</span>
+    </div>
+    <div style="width: 44px;"></div>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">IE</div>
+        <h3>InfoEduc</h3>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#" class="active"><i class="fas fa-home"></i> Início</a>
+        <a href="perfil.html"><i class="fas fa-user"></i> Meu Perfil</a>
+        <a href="material.html"><i class="fas fa-book"></i> Materiais</a>
+        
+        <!-- Controles de Tema no Sidebar -->
+        <div class="theme-controls-sidebar">
+          <h4>Modo de Visualização</h4>
+          <div class="theme-controls-buttons">
+            <button class="theme-btn active" data-theme="noturno">
+              <i class="fas fa-moon"></i> Escuro
+            </button>
+            <button class="theme-btn" data-theme="claro">
+              <i class="fas fa-sun"></i> Claro
+            </button>
+          </div>
+        </div>
+        
+        <button class="logout-btn" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Sair da Conta
+        </button>
+      </nav>
+    </aside>
+    
+    <main class="main-content" id="main-content">
+      <div class="header">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Buscar por nome, autor, tags ou descrição..." id="searchInput">
+        </div>
+      </div>
+      
+      <h2 class="section-title"><i class="fas fa-fire"></i> Materiais em Destaque</h2>
+      
+      <div class="material-grid" id="featuredMaterials">
+        <!-- Materiais em destaque serão carregados aqui -->
+      </div>
+      
+      <h2 class="section-title"><i class="fas fa-history"></i> Recentemente Visualizados</h2>
+      
+      <div class="material-grid" id="recentMaterials">
+        <!-- Materiais recentes serão carregados aqui -->
+      </div>
+      
+      <h2 class="section-title"><i class="fas fa-book-open"></i> Todos os Materiais</h2>
+      
+      <div class="material-grid" id="allMaterials">
+        <!-- Todos os materiais serão carregados aqui -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal de Comentários -->
+  <div id="commentModal" class="comment-modal" style="display: none;">
+    <div class="comment-modal-content">
+      <span class="close-button" onclick="closeCommentModal()">&times;</span>
+      <h3 id="commentModalTitle">Comentários para o Material</h3>
+      
+      <div class="rating-section">
+        <h4>Avalie este material:</h4>
+        <div class="rating-stars" id="ratingStars">
+          <i class="fas fa-star star" data-rating="1"></i>
+          <i class="fas fa-star star" data-rating="2"></i>
+          <i class="fas fa-star star" data-rating="3"></i>
+          <i class="fas fa-star star" data-rating="4"></i>
+          <i class="fas fa-star star" data-rating="5"></i>
+        </div>
+        <div class="current-rating">
+          <span>Sua avaliação: </span>
+          <span id="currentRatingValue">0</span>
+          <span>/5</span>
+        </div>
+      </div>
+      
+      <textarea id="commentInput" placeholder="Escreva seu comentário aqui..."></textarea>
+      <div class="btn-group">
+        <button class="btn btn-secondary" onclick="closeCommentModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitComment()">Enviar Comentário</button>
+      </div>
+      <div class="comments-list" id="commentsList">
+        <h4>Comentários Anteriores</h4>
+        <!-- Comentários serão carregados aqui -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dados estáticos - sem localStorage
+    const staticMaterials = [
+      {
+        id: 'mat-1',
+        name: 'Introdução à Programação Web',
+        description: 'Material introdutório sobre HTML, CSS e JavaScript para iniciantes',
+        materialType: 'file',
+        author: 'João Silva',
+        type: 'PDF',
+        time: '10:30',
+        rating: 4.5,
+        downloads: 8,
+        views: 15,
+        tags: ['programação', 'web', 'html', 'css', 'javascript'],
+        isNew: true
+      },
+      {
+        id: 'mat-2',
+        name: 'Matemática Básica - Álgebra',
+        description: 'Conceitos fundamentais de álgebra com exercícios resolvidos',
+        materialType: 'file',
+        author: 'Maria Santos',
+        type: 'PDF',
+        time: '09:15',
+        rating: 4.2,
+        downloads: 12,
+        views: 28,
+        tags: ['matemática', 'álgebra', 'exercícios'],
+        isNew: false
+      },
+      {
+        id: 'mat-3',
+        name: 'Documentação Oficial JavaScript',
+        description: 'Link para a documentação oficial do JavaScript MDN',
+        materialType: 'url',
+        author: 'MDN Web Docs',
+        type: 'Link Externo',
+        time: '14:20',
+        rating: 4.8,
+        downloads: 0,
+        views: 25,
+        tags: ['javascript', 'documentação', 'mdn'],
+        isNew: true
+      },
+      {
+        id: 'mat-4',
+        name: 'Guia de Desenvolvimento Front-end',
+        description: 'Guia completo com as melhores práticas para desenvolvimento front-end moderno',
+        materialType: 'file',
+        author: 'Carlos Oliveira',
+        type: 'PDF',
+        time: '11:45',
+        rating: 4.6,
+        downloads: 15,
+        views: 32,
+        tags: ['frontend', 'web', 'react', 'vue'],
+        isNew: false
+      },
+      {
+        id: 'mat-5',
+        name: 'Design Patterns em JavaScript',
+        description: 'Padrões de projeto aplicados em JavaScript com exemplos práticos',
+        materialType: 'file',
+        author: 'Ana Costa',
+        type: 'PDF',
+        time: '16:10',
+        rating: 4.9,
+        downloads: 22,
+        views: 41,
+        tags: ['javascript', 'design patterns', 'programação'],
+        isNew: true
+      }
+    ];
+
+    const recentMaterials = [
+      staticMaterials[0],
+      staticMaterials[2]
+    ];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOverlay = document.getElementById('sidebarOverlay');
+      
+      function toggleSidebar() {
+        sidebar.classList.toggle('active');
+        sidebarOverlay.classList.toggle('active');
+        document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : '';
+      }
+      
+      menuToggle.addEventListener('click', toggleSidebar);
+      sidebarOverlay.addEventListener('click', toggleSidebar);
+      
+      const sidebarLinks = document.querySelectorAll('.sidebar-nav a');
+      sidebarLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 768) {
+            toggleSidebar();
+          }
+        });
+      });
+
+      // Configurar controles de tema no sidebar
+      const themeButtons = document.querySelectorAll('.theme-controls-sidebar .theme-btn');
+      themeButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const theme = this.getAttribute('data-theme');
+          
+          // Atualizar botões ativos
+          themeButtons.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Aplicar tema
+          document.documentElement.setAttribute('data-tema', theme);
+        });
+      });
+
+      // Aplicar tema padrão
+      document.documentElement.setAttribute('data-tema', 'noturno');
+      
+      document.getElementById('logoutBtn').addEventListener('click', function() {
+        if (confirm('Deseja realmente sair da sua conta?')) {
+          window.location.href = 'index.html';
+        }
+      });
+      
+      loadMaterials();
+      
+      document.getElementById('searchInput').addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+        const allCards = document.querySelectorAll('.material-card');
+        
+        allCards.forEach(card => {
+          const title = card.querySelector('h3').textContent.toLowerCase();
+          const author = card.querySelector('.material-meta span:first-child').textContent.toLowerCase();
+          const tags = card.getAttribute('data-tags') || '';
+          const description = card.getAttribute('data-description') || '';
+          
+          if (title.includes(searchTerm) || 
+              author.includes(searchTerm) || 
+              tags.includes(searchTerm) ||
+              description.includes(searchTerm)) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    function createMaterialCard(material) {
+      const card = document.createElement('div');
+      card.className = 'material-card';
+      card.setAttribute('data-tags', (material.tags || []).join(' ').toLowerCase());
+      card.setAttribute('data-description', (material.description || '').toLowerCase());
+      
+      const isUrlMaterial = material.materialType === 'url';
+      const typeBadge = isUrlMaterial ? 
+        '<span class="badge badge-green"><i class="fas fa-external-link-alt"></i> Link Externo</span>' : 
+        '<span class="badge badge-purple"><i class="fas fa-file"></i> Arquivo</span>';
+      
+      card.innerHTML = `
+        ${material.isNew ? '<span class="badge badge-purple">Novo</span>' : ''}
+        ${typeBadge}
+        <h3>${material.name}</h3>
+        <p>${material.description}</p>
+        ${material.tags && material.tags.length > 0 ? `
+          <div class="material-tags">
+            ${material.tags.map(tag => `<span class="material-tag">#${tag}</span>`).join('')}
+          </div>
+        ` : ''}
+        <div class="rating-stars">
+          ${renderStars(material.rating)}
+          <span class="rating-value">${material.rating > 0 ? material.rating.toFixed(1) : 'Sem avaliações'}</span>
+        </div>
+        <div class="material-meta">
+          <span><i class="far fa-user"></i> ${material.author}</span>
+          <span><i class="far fa-clock"></i> ${material.time}</span>
+        </div>
+        <div class="material-actions">
+          <button class="btn btn-primary" onclick="accessMaterial('${material.id}')">
+            ${isUrlMaterial ? '<i class="fas fa-external-link-alt"></i> Acessar' : 'Acessar'}
+          </button>
+          <button class="btn btn-secondary" onclick="saveMaterial('${material.id}')">
+            <i class="far fa-bookmark"></i> Salvar
+          </button>
+          <button class="btn btn-secondary" onclick="openCommentModal('${material.id}', '${material.name}')">
+            <i class="far fa-comment"></i> Comentar
+          </button>
+        </div>
+      `;
+      return card;
+    }
+    
+    function renderStars(rating) {
+      let starsHtml = '';
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 >= 0.5;
+      
+      for (let i = 1; i <= 5; i++) {
+        if (i <= fullStars) {
+          starsHtml += '<i class="fas fa-star star"></i>';
+        } else if (i === fullStars + 1 && hasHalfStar) {
+          starsHtml += '<i class="fas fa-star-half-alt star"></i>';
+        } else {
+          starsHtml += '<i class="far fa-star star"></i>';
+        }
+      }
+      
+      return starsHtml;
+    }
+    
+    function accessMaterial(materialId) {
+      const material = staticMaterials.find(m => m.id === materialId);
+      if (material) {
+        if (material.materialType === 'url') {
+          window.open('https://developer.mozilla.org', '_blank');
+        } else {
+          showMessage(`Acessando material: ${material.name}`, 'success');
+        }
+      }
+    }
+    
+    function saveMaterial(materialId) {
+      showMessage('Material salvo com sucesso!', 'success');
+    }
+    
+    function loadMaterials() {
+      const featuredContainer = document.getElementById('featuredMaterials');
+      const recentContainer = document.getElementById('recentMaterials');
+      const allContainer = document.getElementById('allMaterials');
+      
+      // Limpar containers
+      featuredContainer.innerHTML = '';
+      recentContainer.innerHTML = '';
+      allContainer.innerHTML = '';
+      
+      // Materiais em destaque (marcados como novos)
+      const featuredMaterials = staticMaterials.filter(m => m.isNew);
+      if (featuredMaterials.length === 0) {
+        featuredContainer.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-fire"></i>
+            <h3>Nenhum material em destaque</h3>
+            <p>Os materiais mais recentes aparecerão aqui.</p>
+          </div>
+        `;
+      } else {
+        featuredMaterials.forEach(material => {
+          featuredContainer.appendChild(createMaterialCard(material));
+        });
+      }
+      
+      // Materiais recentes
+      if (recentMaterials.length === 0) {
+        recentContainer.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-history"></i>
+            <h3>Nenhum material recente</h3>
+            <p>Os materiais que você visualizar aparecerão aqui.</p>
+          </div>
+        `;
+      } else {
+        recentMaterials.forEach(material => {
+          recentContainer.appendChild(createMaterialCard(material));
+        });
+      }
+      
+      // Todos os materiais
+      if (staticMaterials.length === 0) {
+        allContainer.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h3>Nenhum material disponível</h3>
+            <p>Seja o primeiro a compartilhar um material educacional!</p>
+            <button class="btn btn-primary mt-3" onclick="window.location.href='material.html'">
+              <i class="fas fa-upload"></i> Compartilhar Material
+            </button>
+          </div>
+        `;
+      } else {
+        staticMaterials.forEach(material => {
+          allContainer.appendChild(createMaterialCard(material));
+        });
+      }
+    }
+
+    // Modal de Comentários
+    let currentMaterialIdForComments = null;
+    let currentUserRating = 0;
+
+    function openCommentModal(materialId, materialName) {
+      currentMaterialIdForComments = materialId;
+      currentUserRating = 0;
+      
+      document.getElementById('commentModalTitle').textContent = `Comentários para: ${materialName}`;
+      document.getElementById('commentInput').value = '';
+      document.getElementById('currentRatingValue').textContent = '0';
+      
+      // Configurar estrelas interativas
+      setupRatingStars();
+      loadComments(materialId);
+      document.getElementById('commentModal').style.display = 'flex';
+    }
+
+    function setupRatingStars() {
+      const stars = document.querySelectorAll('#ratingStars .star');
+      stars.forEach(star => {
+        star.addEventListener('click', function() {
+          const rating = parseInt(this.getAttribute('data-rating'));
+          currentUserRating = rating;
+          document.getElementById('currentRatingValue').textContent = rating;
+          updateStarsDisplay(rating);
+        });
+        
+        star.addEventListener('mouseover', function() {
+          const rating = parseInt(this.getAttribute('data-rating'));
+          updateStarsDisplay(rating, true);
+        });
+      });
+
+      document.getElementById('ratingStars').addEventListener('mouseleave', function() {
+        updateStarsDisplay(currentUserRating);
+      });
+    }
+
+    function updateStarsDisplay(rating, isHover = false) {
+      const stars = document.querySelectorAll('#ratingStars .star');
+      stars.forEach((star, index) => {
+        const starRating = index + 1;
+        if (starRating <= rating) {
+          star.className = 'fas fa-star star';
+        } else {
+          star.className = 'far fa-star star';
+        }
+        
+        if (isHover) {
+          star.style.transform = 'scale(1.1)';
+        } else {
+          star.style.transform = 'scale(1)';
+        }
+      });
+    }
+
+    function closeCommentModal() {
+      document.getElementById('commentModal').style.display = 'none';
+      currentMaterialIdForComments = null;
+      currentUserRating = 0;
+    }
+
+    function loadComments(materialId) {
+      const commentsListDiv = document.getElementById('commentsList');
+      commentsListDiv.innerHTML = '<h4>Comentários Anteriores</h4>';
+
+      // Comentários estáticos de exemplo
+      const exampleComments = [
+        {
+          author: 'Maria Santos',
+          text: 'Material excelente! Muito bem explicado e organizado.',
+          rating: 5,
+          timestamp: new Date('2023-12-20T14:30:00')
+        },
+        {
+          author: 'Pedro Oliveira',
+          text: 'Bom material para iniciantes, poderia ter mais exemplos práticos.',
+          rating: 4,
+          timestamp: new Date('2023-12-18T09:15:00')
+        }
+      ];
+
+      if (exampleComments.length === 0) {
+        commentsListDiv.innerHTML += '<p style="color: var(--texto-cinza);">Nenhum comentário ainda.</p>';
+        return;
+      }
+
+      exampleComments.forEach(comment => {
+        const commentItem = document.createElement('div');
+        commentItem.className = 'comment-item';
+        
+        const ratingStars = comment.rating ? renderStars(comment.rating) : '';
+        
+        commentItem.innerHTML = `
+          <div style="display: flex; justify-content: between; align-items: start; margin-bottom: var(--espaco-xs);">
+            <div>
+              <strong>${comment.author}</strong> 
+              <small>${comment.timestamp.toLocaleString('pt-BR')}</small>
+            </div>
+            ${comment.rating ? `
+              <div class="rating-stars" style="margin-left: auto;">
+                ${ratingStars}
+                <span class="rating-value">${comment.rating}</span>
+              </div>
+            ` : ''}
+          </div>
+          <p>${comment.text}</p>
+        `;
+        commentsListDiv.appendChild(commentItem);
+      });
+    }
+
+    function submitComment() {
+      const commentText = document.getElementById('commentInput').value.trim();
+      
+      if (!commentText && currentUserRating === 0) {
+        alert('Por favor, escreva um comentário ou dê uma avaliação.');
+        return;
+      }
+
+      showMessage('Comentário enviado com sucesso!', 'success');
+      document.getElementById('commentInput').value = '';
+      currentUserRating = 0;
+      document.getElementById('currentRatingValue').textContent = '0';
+      updateStarsDisplay(0);
+      closeCommentModal();
+    }
+
+    function showMessage(message, type) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `custom-message ${type}`;
+      messageDiv.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        padding: var(--espaco-md);
+        border-radius: var(--radius);
+        color: white;
+        font-weight: 500;
+        z-index: 10000;
+        max-width: 300px;
+        background: ${type === 'success' ? 'var(--sucesso)' : type === 'error' ? 'var(--erro)' : 'var(--info)'};
+      `;
+      
+      messageDiv.innerHTML = `
+        <div style="display: flex; align-items: center; gap: var(--espaco-sm);">
+          <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      document.body.appendChild(messageDiv);
+      
+      setTimeout(() => {
+        messageDiv.remove();
+      }, 3000);
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeCommentModal();
+      }
+    });
+  </script>
+</body>
+</html>

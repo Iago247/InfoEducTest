@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Perfil - InfoEduc</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+  <header class="accessibility-header">
+    <div class="accessibility-controls">
+      <div class="theme-controls">
+        <button class="theme-btn active" data-theme="noturno">
+          <i class="fas fa-moon"></i> Escuro
+        </button>
+        <button class="theme-btn" data-theme="claro">
+          <i class="fas fa-sun"></i> Claro
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <a href="inicio.html" class="back-to-home">
+    <i class="fas fa-arrow-left"></i>
+  </a>
+
+  <div class="container">
+    <div class="profile-header">
+      <div class="profile-avatar" id="userAvatar">JS</div>
+      <h1 id="userName">João Silva</h1>
+      <p id="userEmail">joao.silva@exemplo.com</p>
+      <button class="btn btn-secondary" id="editProfileBtn" style="margin-top: var(--espaco-md);">
+        <i class="fas fa-user-edit"></i> Editar Perfil
+      </button>
+      
+      <div class="edit-form" id="profileEditForm">
+        <input type="text" id="editNameInput" placeholder="Seu nome" value="João Silva">
+        <div class="email-display">
+          <i class="fas fa-lock"></i> <span id="userEmailDisplay">joao.silva@exemplo.com</span> (email não pode ser alterado)
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="saveProfileBtn">
+            <i class="fas fa-save"></i> Salvar
+          </button>
+          <button class="btn btn-secondary" id="cancelProfileEditBtn">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Estatísticas do Usuário -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number" id="totalMaterials">3</div>
+        <div class="stat-label">Materiais Enviados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalDownloads">20</div>
+        <div class="stat-label">Total de Downloads</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="averageRating">4.5</div>
+        <div class="stat-label">Avaliação Média</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="savedCount">5</div>
+        <div class="stat-label">Materiais Salvos</div>
+      </div>
+    </div>
+
+    <!-- Avaliações do Usuário -->
+    <div class="card">
+      <div class="section-title">
+        <h2><i class="fas fa-star"></i> Minhas Avaliações</h2>
+      </div>
+      <div class="user-rating">
+        <div class="rating-summary">
+          <div class="rating-average" id="userRatingAverage">4.5</div>
+          <div class="rating-stars" id="userRatingStars">
+            <i class="fas fa-star star"></i>
+            <i class="fas fa-star star"></i>
+            <i class="fas fa-star star"></i>
+            <i class="fas fa-star star"></i>
+            <i class="fas fa-star-half-alt star"></i>
+          </div>
+          <div class="rating-count" id="userRatingCount">8 avaliações</div>
+        </div>
+        <div class="rating-breakdown" id="ratingBreakdown">
+          <div class="rating-bar">
+            <span class="bar-label">5</span>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 60%"></div>
+            </div>
+            <span class="rating-count">5</span>
+          </div>
+          <div class="rating-bar">
+            <span class="bar-label">4</span>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 25%"></div>
+            </div>
+            <span class="rating-count">2</span>
+          </div>
+          <div class="rating-bar">
+            <span class="bar-label">3</span>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 10%"></div>
+            </div>
+            <span class="rating-count">1</span>
+          </div>
+          <div class="rating-bar">
+            <span class="bar-label">2</span>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 5%"></div>
+            </div>
+            <span class="rating-count">0</span>
+          </div>
+          <div class="rating-bar">
+            <span class="bar-label">1</span>
+            <div class="bar-container">
+              <div class="bar-fill" style="width: 0%"></div>
+            </div>
+            <span class="rating-count">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="section-title">
+        <h2><i class="fas fa-user"></i> Sobre Mim</h2>
+        <button class="edit-btn" id="editAboutBtn">
+          <i class="fas fa-pencil-alt"></i> Editar
+        </button>
+      </div>
+      <p id="aboutText">Professor de programação com 5 anos de experiência, especializado em JavaScript e desenvolvimento web. Apaixonado por compartilhar conhecimento e ajudar novos desenvolvedores.</p>
+      
+      <div class="edit-form" id="aboutEditForm">
+        <textarea id="editAboutInput" placeholder="Fale sobre você">Professor de programação com 5 anos de experiência, especializado em JavaScript e desenvolvimento web. Apaixonado por compartilhar conhecimento e ajudar novos desenvolvedores.</textarea>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="saveAboutBtn">
+            <i class="fas fa-save"></i> Salvar
+          </button>
+          <button class="btn btn-secondary" id="cancelAboutEditBtn">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="section-title">
+        <h2><i class="fas fa-book"></i> Meus Materiais</h2>
+      </div>
+      
+      <div class="filter-options">
+        <select class="filter-select" id="filterCategory">
+          <option value="">Todas as Categorias</option>
+          <option value="programação">Programação</option>
+          <option value="web">Web</option>
+          <option value="matemática">Matemática</option>
+        </select>
+        <select class="filter-select" id="filterSort">
+          <option value="recentes">Mais Recentes</option>
+          <option value="antigos">Mais Antigos</option>
+          <option value="downloads">Mais Downloads</option>
+          <option value="avaliacao">Melhor Avaliados</option>
+        </select>
+      </div>
+      
+      <div id="userMaterialsContainer">
+        <div class="material-item">
+          <h3>Introdução à Programação Web</h3>
+          <p>Material introdutório sobre HTML, CSS e JavaScript para iniciantes</p>
+          <div class="material-tags">
+            <span class="tag">programação</span>
+            <span class="tag">web</span>
+            <span class="tag">html</span>
+            <span class="tag">css</span>
+            <span class="tag">javascript</span>
+          </div>
+          <div class="material-stats">
+            <div class="stat-item">
+              <i class="fas fa-download"></i>
+              <span>8 downloads</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-eye"></i>
+              <span>15 visualizações</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-comment"></i>
+              <span>3 comentários</span>
+            </div>
+            <div class="stat-item">
+              <div class="rating-stars">
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star-half-alt star"></i>
+                <span class="rating-value">4.5</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-calendar-alt"></i>
+              <span>15/12/2023 às 10:30</span>
+            </div>
+          </div>
+          <div class="material-actions">
+            <button class="btn btn-primary" onclick="downloadMaterial()">
+              <i class="fas fa-download"></i> Baixar
+            </button>
+            <button class="btn btn-secondary" onclick="previewMaterial()">
+              <i class="fas fa-eye"></i> Visualizar
+            </button>
+            <button class="btn btn-danger" onclick="deleteMaterial()">
+              <i class="fas fa-trash"></i> Excluir
+            </button>
+          </div>
+        </div>
+
+        <div class="material-item">
+          <h3>Guia de Desenvolvimento Front-end</h3>
+          <p>Guia completo com as melhores práticas para desenvolvimento front-end moderno</p>
+          <div class="material-tags">
+            <span class="tag">frontend</span>
+            <span class="tag">web</span>
+            <span class="tag">react</span>
+            <span class="tag">vue</span>
+          </div>
+          <div class="material-stats">
+            <div class="stat-item">
+              <i class="fas fa-download"></i>
+              <span>12 downloads</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-eye"></i>
+              <span>28 visualizações</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-comment"></i>
+              <span>7 comentários</span>
+            </div>
+            <div class="stat-item">
+              <div class="rating-stars">
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="far fa-star star"></i>
+                <span class="rating-value">4.0</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-calendar-alt"></i>
+              <span>10/12/2023 às 14:20</span>
+            </div>
+          </div>
+          <div class="material-actions">
+            <button class="btn btn-primary" onclick="downloadMaterial()">
+              <i class="fas fa-download"></i> Baixar
+            </button>
+            <button class="btn btn-secondary" onclick="previewMaterial()">
+              <i class="fas fa-eye"></i> Visualizar
+            </button>
+            <button class="btn btn-danger" onclick="deleteMaterial()">
+              <i class="fas fa-trash"></i> Excluir
+            </button>
+          </div>
+        </div>
+
+        <div class="material-item">
+          <h3>Documentação Oficial JavaScript</h3>
+          <p>Link para a documentação oficial do JavaScript MDN</p>
+          <div class="material-tags">
+            <span class="tag">javascript</span>
+            <span class="tag">documentação</span>
+            <span class="tag">mdn</span>
+          </div>
+          <div class="material-stats">
+            <div class="stat-item">
+              <i class="fas fa-external-link-alt"></i>
+              <span>Link externo</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-eye"></i>
+              <span>25 visualizações</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-comment"></i>
+              <span>5 comentários</span>
+            </div>
+            <div class="stat-item">
+              <div class="rating-stars">
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <span class="rating-value">5.0</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-calendar-alt"></i>
+              <span>05/12/2023 às 09:45</span>
+            </div>
+          </div>
+          <div class="material-actions">
+            <button class="btn btn-primary" onclick="accessUrlMaterial()">
+              <i class="fas fa-external-link-alt"></i> Acessar
+            </button>
+            <button class="btn btn-secondary" onclick="previewMaterial()">
+              <i class="fas fa-eye"></i> Visualizar
+            </button>
+            <button class="btn btn-danger" onclick="deleteMaterial()">
+              <i class="fas fa-trash"></i> Excluir
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <h2><i class="fas fa-bookmark"></i> Materiais Salvos</h2>
+      </div>
+      
+      <div id="savedMaterialsContainer">
+        <div class="material-item">
+          <h3>Matemática Básica - Álgebra</h3>
+          <p>Conceitos fundamentais de álgebra com exercícios resolvidos</p>
+          <div class="material-tags">
+            <span class="tag">matemática</span>
+            <span class="tag">álgebra</span>
+            <span class="tag">exercícios</span>
+          </div>
+          <div class="material-stats">
+            <div class="stat-item">
+              <i class="fas fa-user"></i>
+              <span>Maria Santos</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-download"></i>
+              <span>45 downloads</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-eye"></i>
+              <span>67 visualizações</span>
+            </div>
+            <div class="stat-item">
+              <div class="rating-stars">
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="far fa-star star"></i>
+                <span class="rating-value">4.0</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-calendar-alt"></i>
+              <span>20/11/2023 às 16:30</span>
+            </div>
+          </div>
+          <div class="material-actions">
+            <button class="btn btn-primary" onclick="accessMaterial()">
+              <i class="fas fa-download"></i> Acessar
+            </button>
+            <button class="btn btn-danger" onclick="removeSavedMaterial()">
+              <i class="fas fa-trash"></i> Remover
+            </button>
+          </div>
+        </div>
+
+        <div class="material-item">
+          <h3>Design Patterns em JavaScript</h3>
+          <p>Padrões de projeto aplicados em JavaScript com exemplos práticos</p>
+          <div class="material-tags">
+            <span class="tag">javascript</span>
+            <span class="tag">design patterns</span>
+            <span class="tag">programação</span>
+          </div>
+          <div class="material-stats">
+            <div class="stat-item">
+              <i class="fas fa-user"></i>
+              <span>Carlos Oliveira</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-download"></i>
+              <span>32 downloads</span>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-eye"></i>
+              <span>51 visualizações</span>
+            </div>
+            <div class="stat-item">
+              <div class="rating-stars">
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star star"></i>
+                <i class="fas fa-star-half-alt star"></i>
+                <span class="rating-value">4.5</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <i class="fas fa-calendar-alt"></i>
+              <span>12/11/2023 às 11:15</span>
+            </div>
+          </div>
+          <div class="material-actions">
+            <button class="btn btn-primary" onclick="accessMaterial()">
+              <i class="fas fa-download"></i> Acessar
+            </button>
+            <button class="btn btn-danger" onclick="removeSavedMaterial()">
+              <i class="fas fa-trash"></i> Remover
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Elementos do DOM
+      const editProfileBtn = document.getElementById('editProfileBtn');
+      const profileEditForm = document.getElementById('profileEditForm');
+      const saveProfileBtn = document.getElementById('saveProfileBtn');
+      const cancelProfileEditBtn = document.getElementById('cancelProfileEditBtn');
+      const editNameInput = document.getElementById('editNameInput');
+      
+      const editAboutBtn = document.getElementById('editAboutBtn');
+      const aboutEditForm = document.getElementById('aboutEditForm');
+      const saveAboutBtn = document.getElementById('saveAboutBtn');
+      const cancelAboutBtn = document.getElementById('cancelAboutEditBtn');
+      const editAboutInput = document.getElementById('editAboutInput');
+      const aboutTextElement = document.getElementById('aboutText');
+      
+      // Filtros
+      const filterCategory = document.getElementById('filterCategory');
+      const filterSort = document.getElementById('filterSort');
+
+      // Editar Perfil
+      editProfileBtn.addEventListener('click', function() {
+        profileEditForm.style.display = 'block';
+        editProfileBtn.style.display = 'none';
+      });
+      
+      saveProfileBtn.addEventListener('click', function() {
+        const newName = editNameInput.value.trim();
+        if (!newName) {
+            alert('O nome não pode ser vazio.');
+            return;
+        }
+        
+        document.getElementById('userName').textContent = newName;
+        updateAvatarInitials(newName);
+        
+        profileEditForm.style.display = 'none';
+        editProfileBtn.style.display = 'block';
+        showMessage('Perfil atualizado com sucesso!', 'success');
+      });
+      
+      cancelProfileEditBtn.addEventListener('click', function() {
+        editNameInput.value = 'João Silva';
+        profileEditForm.style.display = 'none';
+        editProfileBtn.style.display = 'block';
+      });
+
+      // Editar Sobre Mim
+      editAboutBtn.addEventListener('click', function() {
+        aboutEditForm.style.display = 'block';
+        aboutTextElement.style.display = 'none';
+        editAboutBtn.style.display = 'none';
+      });
+      
+      saveAboutBtn.addEventListener('click', function() {
+        const newAbout = editAboutInput.value.trim();
+        aboutTextElement.textContent = newAbout;
+        aboutEditForm.style.display = 'none';
+        aboutTextElement.style.display = 'block';
+        editAboutBtn.style.display = 'flex';
+        showMessage('Sobre mim atualizado com sucesso!', 'success');
+      });
+      
+      cancelAboutBtn.addEventListener('click', function() {
+        editAboutInput.value = 'Professor de programação com 5 anos de experiência, especializado em JavaScript e desenvolvimento web. Apaixonado por compartilhar conhecimento e ajudar novos desenvolvedores.';
+        aboutEditForm.style.display = 'none';
+        aboutTextElement.style.display = 'block';
+        editAboutBtn.style.display = 'flex';
+      });
+      
+      // Filtros
+      filterCategory.addEventListener('change', function() {
+        showMessage('Filtro aplicado: ' + (this.value || 'Todas as categorias'), 'info');
+      });
+
+      filterSort.addEventListener('change', function() {
+        const sortText = {
+          'recentes': 'Mais Recentes',
+          'antigos': 'Mais Antigos', 
+          'downloads': 'Mais Downloads',
+          'avaliacao': 'Melhor Avaliados'
+        };
+        showMessage('Ordenação: ' + sortText[this.value], 'info');
+      });
+    });
+    
+    function updateAvatarInitials(name) {
+      const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+      document.getElementById('userAvatar').textContent = initials;
+    }
+    
+    function downloadMaterial() {
+      showMessage('Download iniciado com sucesso!', 'success');
+    }
+    
+    function previewMaterial() {
+      showMessage('Abrindo visualização do material...', 'info');
+    }
+    
+    function deleteMaterial() {
+      if (confirm('Tem certeza que deseja excluir este material?')) {
+        showMessage('Material excluído com sucesso!', 'success');
+      }
+    }
+    
+    function accessUrlMaterial() {
+      window.open('https://developer.mozilla.org', '_blank');
+    }
+    
+    function accessMaterial() {
+      showMessage('Acessando material...', 'info');
+    }
+    
+    function removeSavedMaterial() {
+      if (confirm('Tem certeza que deseja remover este material dos salvos?')) {
+        showMessage('Material removido dos salvos!', 'success');
+      }
+    }
+
+    function showMessage(message, type) {
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `custom-message ${type}`;
+      messageDiv.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        padding: var(--espaco-md);
+        border-radius: var(--radius);
+        color: white;
+        font-weight: 500;
+        z-index: 10000;
+        max-width: 300px;
+        background: ${type === 'success' ? 'var(--sucesso)' : type === 'error' ? 'var(--erro)' : 'var(--info)'};
+      `;
+      
+      messageDiv.innerHTML = `
+        <div style="display: flex; align-items: center; gap: var(--espaco-sm);">
+          <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+          <span>${message}</span>
+        </div>
+      `;
+      
+      document.body.appendChild(messageDiv);
+      
+      setTimeout(() => {
+        messageDiv.remove();
+      }, 3000);
+    }
+
+    // Controles de tema
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const theme = e.target.dataset.theme;
+        document.documentElement.setAttribute('data-tema', theme);
+        
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
